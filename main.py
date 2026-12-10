@@ -14,6 +14,12 @@ STORY = (
 
 
 def main() -> None:
+    # Gate check, mirroring the competition's own gate: 1-200 chars,
+    # not only whitespace, exactly one sentence.
+    text = STORY.strip()
+    assert 1 <= len(text) <= 200, f"story is {len(text)} chars, must be 1-200"
+    assert text and not text.isspace()
+    assert text.count(".") == 1 and text.endswith("."), "story must be one sentence"
     output_dir = "/output"
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
